@@ -59,7 +59,7 @@ Receiver
         "message": "string",
         "messageId": "string",
         "subject": "string",
-        "confirmURL": "https://example.com",
+        "subscribeURL": "https://example.com",
         "timestamp": "string"
     }
 
@@ -74,7 +74,14 @@ Receiver
     Message-Id: YYY
     Topic-ID: ZZZ
 
-    {"key": "data"}
+    {
+        "type": "Notification",
+        "topic": "string",
+        "message": "{\\"key\\": \\"data\\"}",
+        "messageId": "string",
+        "subject": "string",
+        "timestamp": "string"
+    }
 
 **Example response:**
 
