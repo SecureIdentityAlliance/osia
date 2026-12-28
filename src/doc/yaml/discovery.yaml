@@ -1,0 +1,77 @@
+
+# (c) Secure Identity Alliance
+
+openapi: 3.0.4
+info:
+  description: |
+    The OSIA discovery Interface.
+
+    Change log:
+    
+    - 1.0.0: Initial version
+
+  title: OSIA Discovery Interface
+  version: 1.0.0
+  license:
+    name: SIA
+    url: "https://raw.githubusercontent.com/SecureIdentityAlliance/osia/master/LICENSE"
+servers:
+  - url: https://myserver.com/
+paths:
+  /.osia:
+    get:
+      description: |
+        Return metadata about the OSIA services implemented by this server.
+
+        In addition to this service, all clients can add in all OSIA services a
+        header `OSIA-Version` or `OSIA-Interface-Version` to indicate the version
+        they are using.
+        The server is then free to adapt to it, if it can, or to raise an HTTP 412
+        error with in the response the headers `OSIA-Version` and/or `OSIA-Interface-Version`
+        specifying the preferred versions supported by the server.
+      operationId: metadata
+      responses:
+        "200":
+          description: Metadata describing the OSIA interfaces implemented by this server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetaData'
+
+components:
+  schemas:
+    MetaData:
+      type: object
+      required:
+        - interfaces
+      properties:
+        version:
+          description: The OSIA specifications implemented
+          type: string
+          pattern: "^([0-9]+)\\.([0-9]+)$"
+          example: "7.2"
+        interfaces:
+          description: |
+            A list of all the interfaces implemented by this server.
+            Note that one server may implement multiple versions of the same Interface
+            at different endpoint.
+          type: array
+          items:
+            $ref: '#/components/schemas/Interface'
+      additionalProperties: false
+    Interface:
+      type: object
+      properties:
+        name:
+          description: Name of the OSIA interface, as per the name used in the specification, normalized in upper case with underscores.
+          type: string
+          enum: ['NOTIFICATION', 'UIN', 'DATA_ACCESS', 'ENROLLMENT', 'POPULATION_REGISTRY', 'BIOMETRICS', 'CREDENTIAL', 'THIRD_PARTY']
+        version:
+          description: Version of the interface itself, for example 1.0.0.
+          type: string
+          pattern: "^([0-9]+)\\.([0-9]+)\\.([0-9]+)$"
+          example: "1.2.4"
+        endpoint:
+          description: Endpoint to access this interface, either absolute or relative to the URL for this service
+          type: string
+          format: uri

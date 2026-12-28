@@ -6,6 +6,7 @@ Technical Specifications
 
 .. toctree::
 
+    technical/discovery
     technical/notification
     technical/uin
     technical/dataaccess
